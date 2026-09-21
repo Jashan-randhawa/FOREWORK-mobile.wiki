@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Jashan-randhawa/FOREWORK-mobile/main/assets/banner.svg" alt="FOREWORK Mobile Banner" width="100%">
+</p>
+
 # Welcome to the FOREWORK Mobile Wiki
 
 > **Official Documentation & Technical Knowledge Base for the FOREWORK React Native Mobile Application**  
