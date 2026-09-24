@@ -1,6 +1,35 @@
 # Build & Store Deployment Guide
 
-This guide details the release engineering pipeline, EAS Build profiles, App Store / Google Play regulatory criteria, and reviewer test credentials for deploying FOREWORK Mobile to production.
+This guide details the release engineering pipeline, EAS Build profiles, web build compilation, App Store / Google Play regulatory criteria, and reviewer test credentials for deploying FOREWORK Mobile to production.
+
+---
+
+## 🚀 Public Release Information
+
+- **Current Version**: `v1.0.0`
+- **Release Name**: `🚀 FOREWORK Mobile v1.0.0 — Initial Public Release`
+- **GitHub Release**: [v1.0.0 Tagged Release](https://github.com/Jashan-randhawa/FOREWORK-mobile/releases/tag/v1.0.0)
+- **Detailed Release Notes**: [RELEASE_NOTES.md](https://github.com/Jashan-randhawa/FOREWORK-mobile/blob/main/RELEASE_NOTES.md)
+- **Live Web Deployment**: [forework-mobile.vercel.app](https://forework-mobile.vercel.app)
+
+---
+
+## 🌐 Web Export & Vercel Continuous Deployment
+
+FOREWORK Mobile is compiled into a Single Page Application (SPA) for web preview and production hosting on Vercel:
+
+```bash
+# 1. Build and export static assets for web
+npm run build
+# Compiles React Native Web bundle to the `dist/` directory via `expo export --platform web`
+
+# 2. Vercel Configuration (`vercel.json`)
+# Configured with clean rewrites routing all requests to /index.html for client-side Expo Router execution
+```
+
+### Web Scroll & Viewport Assurance
+- Standardized `<SafeAreaView style={{ flex: 1 }}>` across all 26 routes prevents root height collapse.
+- Full desktop mouse wheel and mobile touch drag support configured via CSS containment in `global.css`.
 
 ---
 
@@ -104,6 +133,7 @@ When submitting release builds to Apple and Google Play review teams, provide th
 
 - [x] **Dual-Auth Backend Verification**: Mobile requests function with Bearer JWT tokens; web requests function with HTTP-only cookies.
 - [x] **Zero DOM Elements**: No `<div>`, `<span>`, or `window` references present in mobile bundle.
+- [x] **Universal Scroll Engine**: Verified across iOS, Android, and Web (`forework-mobile.vercel.app`).
 - [x] **Account Deletion Verification**: Tested and confirmed with cascading purge across client and database.
 - [x] **Role Guard Verification**: `RecruiterGuard` verified via automated tests.
 - [x] **ATS Calculation Determinism**: Verified across 100-point rubric with automated test coverage.

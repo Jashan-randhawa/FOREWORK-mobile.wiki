@@ -9,16 +9,17 @@ The Candidate Experience in FOREWORK Mobile is engineered to maximize employment
 ```
 Candidate Experience
 ├── Tab 1: Home (app/(tabs)/index.tsx)
-│   ├── Search Bar & Quick Tags
-│   ├── Platform Pillars
+│   ├── Signature Purple Hero & Search Bar
+│   ├── Platform Trust Metric Strip (100% Verified, < 48h, 0% Ghosting)
+│   ├── Platform Advantages Carousel
 │   ├── High-Demand Specializations
-│   └── Latest Openings Carousel
+│   └── Latest Openings Virtualized Feed
 │
 ├── Tab 2: Jobs (app/(tabs)/jobs.tsx)
 │   ├── Keyword & Role Search
-│   ├── Filter Sheet Modal (src/components/jobs/FilterModal.tsx)
+│   ├── Parametric Filter Sheet Modal (src/components/jobs/FilterModal.tsx)
 │   ├── Sorting & Virtualized FlatList
-│   └── Job Item Cards (src/components/jobs/JobCard.tsx)
+│   └── Redesigned Job Item Cards (src/components/jobs/JobCard.tsx)
 │
 ├── Tab 3: Browse (app/(tabs)/browse.tsx)
 │   ├── Technology Domains
@@ -29,7 +30,7 @@ Candidate Experience
 │   ├── Resume Viewer & Status
 │   ├── Skills & Contact Overview
 │   ├── Edit Profile Modal (src/components/profile/EditProfileModal.tsx)
-│   └── Account Danger Zone (Delete Account Modal)
+│   └── Account Danger Zone (DeleteAccountModal.tsx)
 │
 └── Supplemental Candidate Screens
     ├── Job Details (app/description/[id].tsx)
@@ -40,7 +41,8 @@ Candidate Experience
     ├── Applied Jobs Telemetry (app/applications.tsx)
     ├── Saved Jobs / Bookmarks (app/saved-jobs.tsx)
     ├── Job Alerts Engine (app/job-alerts.tsx)
-    └── Notification Center (app/notifications.tsx)
+    ├── Notification Center (app/notifications.tsx)
+    └── About & Maintainer Hub (app/about.tsx & app/creator.tsx)
 ```
 
 ---
@@ -48,12 +50,31 @@ Candidate Experience
 ## 🔍 Feature Deep Dive
 
 ### 1. Home Feed & Discovery (`app/(tabs)/index.tsx`)
-- **Hero Search Dispatch**: Instant search initiation that syncs query parameters with the global Redux `jobSlice` state and navigates directly to the Jobs tab.
-- **Platform Pillars**: Visually explains the core value propositions: Verified Openings, Automated ATS Match, and Direct Recruiter Connect.
-- **Top Specializations**: 1-tap discovery tags for Frontend, Backend, Fullstack, AI/ML, DevOps, and Data Science.
+- **Signature Purple Hero Header**: Immersive full-width purple header block (`#6B3AC2`) featuring a prominent search input with drop shadow, real-time keyboard handling, and quick-filter trending pills (`#Full Stack`, `#Frontend`, `#Remote`, etc.).
+- **Platform Trust Metric Strip**: Three-quadrant trust banner positioned directly below the hero section:
+  - **100% Verified Jobs** (zero scam / ghost postings)
+  - **< 48h Response Time** (rapid recruiter turnaround)
+  - **0% Recruitment Ghosting** (telemetry tracking for every applicant)
+- **Platform Advantages**: Carousel detailing Verified Employers, Transparent Telemetry, and Direct Video Interviews.
+- **Top Specializations**: 1-tap discovery tags for Frontend Developer, Backend Developer, Full Stack Developer, DevOps Engineer, AI/ML Engineer, and Mobile Developer.
 - **Latest Vacancies**: Virtualized feed displaying recently published openings with company logo avatars, compensation ranges, location tags, and bookmark shortcuts.
 
-### 2. Parametric Job Search & Filter Modal (`app/(tabs)/jobs.tsx`)
+### 2. Redesigned Job Item Cards (`src/components/jobs/JobCard.tsx`)
+- **Top Accent Bar**: Vibrant 4px purple brand indicator at the top of every card.
+- **46×46 Brand Avatar**: High-resolution company logo display with fallback monogram initials on soft purple containers (`#EDE9FF`).
+- **Color-Coded Badges**:
+  - *Job Type*: Lilac badge (`#EDE9FF` with `#6B3AC2` text).
+  - *Compensation*: Emerald badge (`#ECFDF5` with `#059669` text) showing `₹X LPA` or `Competitive`.
+  - *Openings*: Sky blue badge (`#F0F9FF` with `#0284C7` text).
+  - *Recency*: Orange badge (`#FFF7ED` with `#EA580C` text) displaying **🔥 New** for jobs posted today.
+- **Actionable Call-to-Action**: Solid purple **"Apply Now →"** button for immediate candidate conversion alongside native bookmarking and share sheet triggers.
+
+### 3. Floating Pill Bottom Navigation (`src/components/navigation/TabBarIcon.tsx`)
+- **Dynamic Active Pill**: When a tab is selected, it expands into a rounded purple pill (`#EDE9FF`) displaying both the emoji glyph and bold label side-by-side.
+- **Sleek Inactive States**: Non-selected tabs render a clean, muted emoji glyph without text clutter.
+- **Ergonomic Touch Targets**: 76px tab bar height with purple drop shadow elevation (`shadowColor: #6B3AC2`) for superior touch responsiveness.
+
+### 4. Parametric Job Search & Filter Modal (`app/(tabs)/jobs.tsx`)
 - **Instant Keyword Filtering**: Search across job title, required skill sets, and company name.
 - **Advanced Filter Drawer (`src/components/jobs/FilterModal.tsx`)**:
   - *Location*: Remote, Onsite, Hybrid, or specific cities.
@@ -62,9 +83,9 @@ Candidate Experience
   - *Salary Bands*: Minimum and maximum compensation slider/inputs.
   - *Technology Stack*: Multi-select tags.
 - **Sorting Modes**: Sort listings by Most Recent, Highest Salary, or Most Relevant.
-- **Virtualized Performance**: Utilizes React Native `FlatList` with optimized windowing for smooth 60 FPS scrolling even with extensive vacancy datasets.
+- **Virtualized Performance**: Utilizes React Native `FlatList` with optimized windowing, `keyboardDismissMode="on-drag"`, and bottom padding for smooth 60 FPS scrolling.
 
-### 3. Job Details & Pre-Application Diagnostic (`app/description/[id].tsx`)
+### 5. Job Details & Pre-Application Diagnostic (`app/description/[id].tsx`)
 - **Comprehensive Position Breakdown**: Role description, responsibilities, prerequisites, company overview, work mode, and compensation structure.
 - **Embedded ATS Compatibility Check (`src/components/ats/JobDetailATSCheck.tsx`)**:
   - Before applying, candidates can run a pre-application diagnostic check comparing their profile resume directly against the job requirements.
@@ -76,7 +97,7 @@ Candidate Experience
   - Immediate state reflection across Redux store and local component state.
 - **Native Share Sheet**: Allows sharing job opportunities via standard OS share dialogs (WhatsApp, SMS, LinkedIn, Mail).
 
-### 4. Application Tracking & Telemetry Dashboard (`app/applications.tsx`)
+### 6. Application Tracking & Telemetry Dashboard (`app/applications.tsx`)
 - **Status Lifecycle Tracking**:
   - 🟡 `Pending`: Under review by hiring team.
   - 🔵 `In Review`: Shortlisted / undergoing ATS inspection.
@@ -86,12 +107,12 @@ Candidate Experience
   - When an applicant is invited to an interview, the scheduled date and time appear directly on their application card.
   - A prominent **"Join Video Room ↗"** button opens the video conference (Google Meet, Zoom, MS Teams) directly in the device's native browser or conferencing application.
 
-### 5. Bookmarks & Saved Jobs (`app/saved-jobs.tsx`)
+### 7. Bookmarks & Saved Jobs (`app/saved-jobs.tsx`)
 - Candidates can bookmark job listings from any feed or card.
 - Saved jobs are stored in Redux and synchronized with the backend.
 - Dedicated saved jobs view allows quick comparison and immediate unsaving.
 
-### 6. Custom Job Alerts Manager (`app/job-alerts.tsx`)
+### 8. Custom Job Alerts Manager (`app/job-alerts.tsx`)
 - Enables candidates to configure push alerts based on criteria such as:
   - Alert Title (e.g., "Senior React Developer Remote")
   - Target Keywords
@@ -99,16 +120,11 @@ Candidate Experience
   - Delivery Frequency (Daily, Weekly, Instant)
 - Complete CRUD operations: create new subscriptions, toggle active status, and remove alerts.
 
-### 7. In-App Notification Center (`app/notifications.tsx`)
-- Real-time alerts for application status updates, interview invitations, and recruiter messages.
-- Filter toggle for "Unread Only".
-- 1-tap "Mark All Read" action and individual swipe-to-delete support.
-
-### 8. Dynamic Profile Strength Meter (`app/(tabs)/profile.tsx`)
-- **Completeness Gauge ($0-100\%$)**: Calculates strength score based on:
-  - Personal Information & Contact Details (20%)
-  - Bio & Professional Summary (20%)
-  - Uploaded Resume Document (30%)
-  - Added Technical & Soft Skills (20%)
-  - KYC Identity Verification (10%)
-- **Edit Profile Modal (`src/components/profile/EditProfileModal.tsx`)**: Easily update bio, phone number, and skills list with seamless Redux synchronization and backend persistence (`POST /api/user/profile/update`).
+### 9. About FOREWORK & Maintainer Hub (`app/about.tsx` & `app/creator.tsx`)
+- Fully redesigned 6-section platform hub:
+  1. *Hero Section*: Value proposition and direct link to explore open vacancies.
+  2. *Impact Stats Grid*: 4-quadrant verified metrics (`100% Verified`, `< 48h Turnaround`, `0% Ghosting`, `24/7 Reliability`).
+  3. *Core Principles*: Detailed cards for Transparency, Intelligent Matchmaking, Vetted Employers, and Modern Recruiter Cockpit.
+  4. *Dual Journey Flow*: Interactive tab switching between **👤 For Job Seekers** and **🏢 For Recruiters** with step-by-step guidance.
+  5. *Maintainer Spotlight*: Bio and credentials for lead engineer **Jashanpreet Singh**, active maintainer indicators, 10 technology stack tags, and repository links.
+  6. *Account Creation CTA*: High-contrast conversion banner.

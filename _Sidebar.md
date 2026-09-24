@@ -29,4 +29,6 @@
 
 ---
 
-[GitHub Repository ↗](https://github.com/Jashan-randhawa/FOREWORK-mobile)
+- **[Live Web App 🌐](https://forework-mobile.vercel.app)**
+- **[v1.0.0 Release 🚀](https://github.com/Jashan-randhawa/FOREWORK-mobile/releases/tag/v1.0.0)**
+- **[GitHub Repository ↗](https://github.com/Jashan-randhawa/FOREWORK-mobile)**
