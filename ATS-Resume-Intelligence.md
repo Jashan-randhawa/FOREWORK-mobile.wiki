@@ -120,3 +120,51 @@ The overall score is calculated across six mathematically weighted categories to
 - **Scan History (`GET /api/ats/history`)**:
   - Archives previous scans with date, score badge, and target title.
   - 1-tap re-hydration allows reviewing previous scan results without spending credits or re-running analysis.
+
+---
+
+## 📦 Standalone NPM Package (`@jashan-randhawa/forework-ats-engine`)
+
+The scoring engine and UI components are published as a standalone, reusable npm package on **GitHub Packages**.
+
+### Installation
+
+```bash
+# 1. Point @jashan-randhawa scope to GitHub Packages registry
+echo "@jashan-randhawa:registry=https://npm.pkg.github.com" >> .npmrc
+
+# 2. Install the package
+npm install @jashan-randhawa/forework-ats-engine
+```
+
+### Usage: Pure Scoring Engine (Framework-Agnostic)
+
+```ts
+import { getScoreTone, METRIC_CONFIG, getSeverityStyle } from '@jashan-randhawa/forework-ats-engine';
+
+// Classify score into visual/semantic tone
+const tone = getScoreTone(85);
+console.log(tone.label);       // "Strong Compatibility"
+console.log(tone.badge);       // "Excellent"
+console.log(tone.borderColor); // "#10B981"
+```
+
+### Usage: React Native UI Components
+
+```tsx
+import {
+  ScoreDisc,
+  ScoreBreakdownView,
+  FormattingIssuesView,
+  RecommendationsView,
+} from '@jashan-randhawa/forework-ats-engine';
+
+// Score gauge disc
+<ScoreDisc score={85} title="ATS Parseability" subtitle="Strong Compatibility" />
+
+// 6-Category Rubric breakdown
+<ScoreBreakdownView
+  breakdown={{ parsing: 18, job_match: 24, experience: 16, sections: 9, qualifications: 8, quality: 7 }}
+/>
+```
+
